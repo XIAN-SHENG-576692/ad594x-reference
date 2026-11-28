@@ -1,0 +1,634 @@
+register	bits	field	reset	access	values	notes	page	table
+AFECON	31:22	Reserved	0x0	R			25	9
+AFECON	21	DACBUFEN	0x0	R/W	0=Disable dc DAC buffer;1=Enable dc DAC buffer	Enable dc DAC buffer. enables the buffer for the high impedance output of the dc DAC	25	9
+AFECON	20	DACREFEN	0x0	R/W	0=off;1=HSDAC reference on	High speed DAC reference enable	25	9
+AFECON	19	Reserved	0x1	R/W		Must be 1.	25	9
+AFECON	18:17	Reserved	0x0	R			25	9
+AFECON	16	SINC2EN	0x0	R/W	0=bypass;1=sinc2 on	Bypass for the usual impedance path; enable when specifically using sinc2.	25	9
+AFECON	15	DFTEN	0x0	R/W	0=DFT hardware accelerator disabled;1=DFT hardware accelerator enabled	DFT hardware accelerator enable. enables the DFT hardware acceleration block	25	9
+AFECON	14	WAVEGENEN	0x0	R/W	0=off;1=sinusoid/trapezoid generator on	Waveform generator enable. enables the waveform generator	25	9
+AFECON	13	TEMPCONVEN	0x0	R/W	0=Temperature reading disabled;1=Temperature reading enabled	Start temperature conversion with TEMPSENSEN enabled; read TEMPSENSDAT on completion.	26	9
+AFECON	12	TEMPSENSEN	0x0	R/W	0=off;1=temperature channel powered	ADC temperature sensor channel enable. enables the temperature sensor	26	9
+AFECON	11	TIAEN	0x0	R/W	0=High speed TIA disabled;1=High speed TIA enabled	High speed TIA enable. enables the high speed TIA	26	9
+AFECON	10	INAMPEN	0x0	R/W	0=off;1=excitation instrumentation amplifier on	Excitation instrumentation amplifier enable. enables the instrumentation amplifier	26	9
+AFECON	9	EXBUFEN	0x0	R/W	0=Excitation buffer disabled;1=Excitation buffer enabled	Excitation buffer enable. enables the excitation buffer to drive the resistance being measured	26	9
+AFECON	8	ADCCONVEN	0x0	R/W	0=ADC idle. The ADC is powered on, but is not converting;1=ADC conversions enabled	ADC conversion start enable	26	9
+AFECON	7	ADCEN	0x0	R/W	0=off;1=ADC powered, conversion separately gated	ADC power enable. enables the ADC	26	9
+AFECON	6	DACEN	0x0	R/W	0=High speed DAC disabled;1=High speed DAC enabled	Gates HSDAC analog core, reconstruction filter and attenuator; WAVEGENEN is independent.	26	9
+AFECON	5	HSREFDIS	0x0	R/W	0=High power reference enabled;1=High power reference disabled	High speed reference disable. is the power-down signal of the high power reference. Set to 1 to power down the reference	26	9
+AFECON	4:0	Reserved	0x0	R			26	9
+PMBW	31:4	Reserved	0x8880	R			26	10
+PMBW	3:2	SYSBW	0x0	R/W	0=automatic per Table 10 (specific cutoff ambiguous);1=50 kHz;2=100 kHz;3=250 kHz	Sets HSDAC reconstruction and ADC antialias corners. Table 10 describes automatic 5/100/250 kHz behavior at code 0, including conflicting 50 kHz boundaries.	27	10
+PMBW	1	Reserved	0x0	R			27	10
+PMBW	0	SYSHS	0x0	R/W	0=Low power mode. Clear for impedance measurements of <80 kHz;1=High speed mode. Set for impedance measurements of >80 kHz	Sets the high speed DAC and ADC in high power mode	27	10
+ADIID	15:0	ADIID	0x4144	R		Analog Devices identifier. Always equal to 0x4144	28	12
+CHIPID	15:4	Part ID	0x550	R		Device identifier	28	13
+CHIPID	3:0	Revision	0x3	R		Silicon revision number	28	13
+LPDACCON0	31:7	Reserved	0x0	R			32	16
+LPDACCON0	6	WAVETYPE	0x0	R/W	0=Direct from LPDACDAT0;1=Waveform generator	Low power DAC data source. determines the DAC waveform type	32	16
+LPDACCON0	5	DACMDE	0x0	R/W	0=normal routing;1=diagnostic routing	Low power DAC switch settings. is the control bit for the low power DAC output switches	33	16
+LPDACCON0	4	VZEROMUX	0x0	R/W	0=6-bit;1=12-bit	Match VBIASMUX.	33	16
+LPDACCON0	3	VBIASMUX	0x0	R/W	0=12-bit;1=6-bit	Match VZEROMUX.	33	16
+LPDACCON0	2	REFSEL	0x0	R/W	0=internal 2.5 V;1=AVDD	Low power DAC reference select	33	16
+LPDACCON0	1	PWDEN	0x1	R/W	0=on;1=off and open LPDAC switches	Low power DAC power-down. powers down the control bit for the low power DAC	33	16
+LPDACCON0	0	RSTEN	0x0	R/W	0=block LPDACDAT0 writes and force zero code;1=accept writes		33	16
+LPDACSW0	31:6	Reserved	0x0	R			33	17
+LPDACSW0	5	LPMODEDIS	0x0	R/W	0=LPDACCON0.DACMDE;1=manual LPDACSW0[4:0]	Switch control. controls the switches connected to the output of the low power DAC	33	17
+LPDACSW0	4	SW4	0x0	R/W	0=open;1=VBIAS0 DAC directly to potentiostat +	Low power DAC SW4 switch control	33	17
+LPDACSW0	3	SW3	0x1	R/W	0=open;1=VBIAS0 DAC to output pin/LPF	Low power DAC SW3 switch control	33	17
+LPDACSW0	2	SW2	0x1	R/W	0=open;1=VZERO0 DAC directly to LPTIA +	Low power DAC SW2 switch control	33	17
+LPDACSW0	1	SW1	0x0	R/W	0=open;1=VZERO0 DAC to output pin/LPF	Low power DAC SW1 switch control	34	17
+LPDACSW0	0	SW0	0x0	R/W	0=open;1=VZERO0 DAC to HSTIA bias	Low power DAC SW0 switch control	34	17
+LPDACDAT0	31:18	Reserved	0x0	R			34	18
+LPDACDAT0	17:12	DACIN6	0x0	R/W	0=0.2 V;63=2.366 V	Low power DAC 6-bit output data register (1 LSB = 34.375 mV). A value between 0 and 0x3F sets the 6-bit output voltage	34	18
+LPDACDAT0	11:0	DACIN12	0x0	R/W	0=0.2 V;0xFFF=2.4 V	Low power DAC 12-bit output data register (1 LSB = 537 µV). A value between 0 and 0xFFF sets the 12-bit output voltage	34	18
+LPREFBUFCON	31:2	Reserved	0x0	R			34	19
+LPREFBUFCON	1	LPBUF2P5DIS	0x0	R/W	0=Enable low power 2.5 V buffer;1=Powers down the low power 2.5 V buffer	Low power output band gap buffer. is normally cleared to enable the low power reference buffer	34	19
+LPREFBUFCON	0	LPREFDIS	0x0	R/W	0=Low power reference enabled;1=Low power reference powered down	Low power band gap power-down . is normally cleared to enable the low power reference	34	19
+SWMUX	31:4	Reserved	0x0	R			34	20
+SWMUX	3	CMMUX	0x0	R/W	0=open;1=AIN2 and AIN3 each biased from LPF0 via 10 MΩ	Common-mode resistor select for AIN2 pin and AIN3 pin	34	20
+SWMUX	2:0	Reserved	0x0	R/W			35	20
+LPTIASW0	31:16	Reserved	0x0	R			39	23
+LPTIASW0	15	RECAL	0x0	R/W	0=open;1=close	SW15 switch control, active high	39	23
+LPTIASW0	14	Reserved	0x0	R/W			39	23
+LPTIASW0	13	SW13	0x0	R/W	0=open;1=close	SW13 switch control, active high	39	23
+LPTIASW0	12	SW12	0x0	R/W	0=open;1=close	SW12 switch control, active high	40	23
+LPTIASW0	11	SW11	0x0	R/W	0=open;1=close	SW11 switch control, active high	40	23
+LPTIASW0	10	SW10	0x0	R/W	0=open;1=close	SW10 switch control, active high	40	23
+LPTIASW0	9	SW9	0x0	R/W	0=open;1=close	SW9 switch control, active high	40	23
+LPTIASW0	8	SW8	0x0	R/W	0=open;1=close	SW8 switch control, active high	40	23
+LPTIASW0	7	SW7	0x0	R/W	0=open;1=close	SW7 switch control, active high	40	23
+LPTIASW0	6	SW6	0x0	R/W	0=open;1=close	SW6 switch control, active high	40	23
+LPTIASW0	5	SW5	0x0	R/W	0=open;1=close	SW5 switch control, active high	40	23
+LPTIASW0	4	SW4	0x0	R/W	0=open;1=close	SW4 switch control, active high	40	23
+LPTIASW0	3	SW3	0x0	R/W	0=open;1=close	SW3 switch control, active high	40	23
+LPTIASW0	2	SW2	0x0	R/W	0=open;1=close	SW2 switch control, active high	40	23
+LPTIASW0	1	SW1	0x0	R/W	0=open;1=close	SW1 switch control, active high	40	23
+LPTIASW0	0	SW0	0x0	R/W	0=open;1=close	SW0 switch control, active high	40	23
+LPTIACON0	31:16	Reserved	0x0	R			41	24
+LPTIACON0	15:13	TIARF	0x0	R/W	0=disconnect LPF0;1=0 Ω;2=20 kΩ;3=100 kΩ;4=200 kΩ;5=400 kΩ;6=600 kΩ;7=1 MΩ	set the low-pass filter resistor (RLPF) and configure the low power TIA output low-pass filter cutoff frequency	41	24
+LPTIACON0	12:10	TIARL	0x0	R/W	0=0 Ω;1=10 Ω;2=30 Ω;3=50 Ω;4=100 Ω;5=1.6 kΩ, RTIA must be ≥ 2 kΩ;6=3.1 kΩ, RTIA must be ≥ 4 kΩ;7=3.6 kΩ, RTIA must be ≥ 4 kΩ	set RLOAD	41	24
+LPTIACON0	9:5	TIAGAIN	0x0	R/W	0=open;1=200 Ω;2=1000 Ω;3=2000 Ω;4=3000 Ω;5=4000 Ω;6=6000 Ω;7=8000 Ω;8=10000 Ω;9=12000 Ω;10=16000 Ω;11=20000 Ω;12=24000 Ω;13=30000 Ω;14=32000 Ω;15=40000 Ω;16=48000 Ω;17=64000 Ω;18=85000 Ω;19=96000 Ω;20=100000 Ω;21=120000 Ω;22=128000 Ω;23=160000 Ω;24=196000 Ω;25=256000 Ω;26=512000 Ω	Nominal ladder. For codes ≥2 actual RTIA = nominal+100 Ω−RLOAD. Code 1 uses 110 Ω branch, cf. p. 41 and HARDWARE.md.	41	24
+LPTIACON0	4:3	IBOOST	0x0	R/W	0=normal;1=output stage current boost;2=double quiescent current and raise bandwidth;3=both	Current boost control	42	24
+LPTIACON0	2	HALFPWR	0x0	R/W	0=Normal mode;1=Reduces and TIA current by half	Half power mode select. This control bit reduces the active power consumption of the TIA and potentiostat amplifier for Sensor Channel 0	42	24
+LPTIACON0	1	PAPDEN	0x1	R/W	0=Power-up;1=Power-down	Potentiostat amplifier power-down. Low power potentiostat power-down control	42	24
+LPTIACON0	0	TIAPDEN	0x1	R/W	0=Power-up;1=Power-down	TIA power-down. Low power TIA power-down control	42	24
+HSDACCON	31:13	Reserved	0x0	R			47	26
+HSDACCON	12	INAMPGNMDE	0x0	R/W	0=2×;1=0.25×	Excitation amplifier gain control. selects the gain of the excitation amplifier	47	26
+HSDACCON	11:9	Reserved	0x0	R/W			47	26
+HSDACCON	8:1	Rate	0xF	R/W		Update frequency = ACLK / field; zero divisor behavior not specified.	47	26
+HSDACCON	0	ATTENEN	0x0	R/W	0=1×;1=0.2×	PGA stage gain attenuation. Enable the PGA attenuator at the output of the DAC	47	26
+HSDACDAT	31:12	Reserved	0x0	R			47	27
+HSDACDAT	11:0	DACDAT	0x800	R/W		Direct code 0x200..0xE00; 0x800 gives nominal zero differential.	47	27
+CALDATLOCK	31:0	Key	0x0|0xDE87A5A0	R/W	0xDE87A5AF=unlock ADC and DAC calibration	Password for the calibration data registers. This password prevents the overwriting of data after the calibration phase	48|65	30|55
+DACGAIN	31:12	Reserved	0x0	R			48	31
+DACGAIN	11:0	Value	0x800	R/W	0x000=Maximum negative gain adjustment occurs;0x800=No gain adjustment;0xFFF=Maximum positive gain adjustment occurs	High speed DAC gain correction factor. Unsigned number	48	31
+DACOFFSETATTEN	31:12	Reserved	0x0	R			48	32
+DACOFFSETATTEN	11:0	Value	0x0	R/W		Signed 12-bit two’s-complement offset, 0.5 DAC LSB/code. Unlock CALDATLOCK.	48	32
+DACOFFSET	31:12	Reserved	0x0	R			48	33
+DACOFFSET	11:0	Value	0x0	R/W		Signed 12-bit two’s-complement offset, 0.5 DAC LSB/code. Unlock CALDATLOCK.	49	33
+DACOFFSETATTENHS	31:12	Reserved	0x0	R			49	34
+DACOFFSETATTENHS	11:0	Value	0x0	R/W		Signed 12-bit two’s-complement offset, 0.5 DAC LSB/code. Unlock CALDATLOCK.	49	34
+DACOFFSETHS	31:12	Reserved	0x0	R			49	35
+DACOFFSETHS	11:0	Value	0x0	R/W		Signed 12-bit two’s-complement offset, 0.5 DAC LSB/code. Unlock CALDATLOCK.	49	35
+HSRTIACON	31:13	Reserved	0x0	R			52	38
+HSRTIACON	12:5	CTIACON	0x0	R/W	0=1 pF;1=2 pF;2=4 pF;4=8 pF;8=16 pF;16=32 pF;32=not used;64=not used	Parallel compensation capacitance; see HSTIA section for bit combinations.	52	38
+HSRTIACON	4	TIASW6CON	0x0	R/W	0=SW6 off, diode is not in parallel with RTIA;1=SW6 on, diode is in parallel with RTIA	SW6 switch control. Use the SW6 switch to select whether or not to use the diode in parallel with RTIA	52	38
+HSRTIACON	3:0	RTIACON	0xF	R/W	0=200 Ω;1=1 kΩ;2=5 kΩ;3=10 kΩ;4=20 kΩ;5=40 kΩ;6=80 kΩ;7=160 kΩ;8..15=RTIA is open	Internal RTIA path requires T9 closed and T10 open.	52	38
+DE0RESCON	31:8	Reserved	0x0	R			53	39
+DE0RESCON	7:0	DE0RCON	0xFF	R/W		RLOAD/RTIA pair from de0-resistors.tsv; open T9 and close T10.	53	39
+HSTIACON	31:2	Reserved	0x0	R			53	40
+HSTIACON	1:0	VBIASSEL	0x0	R/W	0=VBIAS_CAP pin 1.11 V voltage source;1=VZERO0 output from low power DAC;2=reserved;3=reserved	Select high speed TIA positive input	53	40
+ADCFILTERCON	31:19	Reserved	0x0	R			58	43
+ADCFILTERCON	18	DFTCLKENB	0x0	not specified	0=Enable;1=Disable	DFT clock enable	58	43
+ADCFILTERCON	17	DACWAVECLKENB	0x0	not specified	0=Enable;1=Disable	DAC wave clock enable	58	43
+ADCFILTERCON	16	SINC2CLKENB	0x0	not specified	0=Enable;1=Disable	Sinc2 filter clock enable	58	43
+ADCFILTERCON	15:14	AVRGNUM	0x0	R/W	0=mean of 2 ADC samples;1=mean of 4 ADC samples;2=mean of 8 ADC samples;3=mean of 16 ADC samples	Used when AVRGEN=1; mean fed to DFT.	58	43
+ADCFILTERCON	13:12	SINC3OSR	0x0	R/W	0,3=5;1=4;2=2	Sinc3 filter oversampling rate	59	43
+ADCFILTERCON	11:8	SINC2OSR	0x3	R/W	0=22;1=44;2=89;3=178;4=267;5=533;6=640;7=667;8=800;9=889;10=1067;11=1333	Sinc2 oversampling rate (OSR)	59	43
+ADCFILTERCON	7	AVRGEN	0x0	R/W	0=Disable average;1=Enable average to feed to the DFT block	Forces DFT input to averaging path.	59	43
+ADCFILTERCON	6	SINC3BYP	0x0	R/W	0=sinc3;1=raw ADC to calibration stage	Sinc3 filter bypass. bypasses the sinc3 filter	59	43
+ADCFILTERCON	5	Reserved	0x0	R			59	43
+ADCFILTERCON	4	LPFBYPEN	0x0	R/W	0=50/60 Hz notch on;1=notch bypassed	50 Hz/60 Hz notch filter	59	43
+ADCFILTERCON	3:1	Reserved	0x0	R			59	43
+ADCFILTERCON	0	ADCSAMPLERATE	0x0	R/W	0=1.6 MSPS with 32 MHz ACLK;1=800 kSPS	ADC data rate. Unfiltered ADC output rate	59	43
+ADCDAT	31:16	Reserved	0x0	R			60	44
+ADCDAT	15:0	Data	0x0	R/W		Unsigned 16-bit selected ADC result.	60	44
+DFTREAL	31:18	Reserved	0x0	R			60	45
+DFTREAL	17:0	Data	0x0	R/W		Signed 18-bit two’s-complement real result.	60	45
+DFTIMAG	31:18	Reserved	0x0	R			60	46
+DFTIMAG	17:0	Data	0x0	R/W		Signed 18-bit two’s-complement imaginary result.	60	46
+SINC2DAT	31:16	Reserved	0x0	R			60	47
+SINC2DAT	15:0	Data	0x0	R/W		Unsigned 16-bit sinc2 result; ready IRQ bit 2.	60	47
+TEMPSENSDAT	31:16	Reserved	0x0	R			60	48
+TEMPSENSDAT	15:0	Data	0x0	R/W		16-bit temperature ADC code.	60	48
+DFTCON	31:22	Reserved	0x0	R			61	49
+DFTCON	21:20	DFTINSEL	0x0	R/W	0,3=sinc2;1=gain/offset-corrected ADC (sinc3 optional);2=uncorrected ADC at 800 kSPS only	ADCFILTERCON.AVRGEN overrides this selector.	61	49
+DFTCON	19:8	Reserved	0x0	R			61	49
+DFTCON	7:4	DFTNUM	0x9	R/W	0..12=N=2^(code+2)	N is the number of input samples.	61	49
+DFTCON	3:1	Reserved	0x0	R			61	49
+DFTCON	0	HANNINGEN	0x0	R/W	0=Disable Hanning window;1=Enable Hanning window	Hanning window enable	61	49
+TEMPSENS	31:4	Reserved	0x0	R			61	50
+TEMPSENS	3:2	CHOPFRESEL	0x0	R/W	0=6.25 kHz;1=25 kHz;2=100 kHz;3=200 kHz	Chop mode frequency setting. set the frequency of the chop mode switching	61	50
+TEMPSENS	1	CHOPCON	0x0	R/W	0=Disable chop;1=Enable chop. If chopping is enabled, take 2× consecutive samples and average the results to obtain a final temperature sensor channel reading. Chopping reduces the offset error associated with this channel	Temperature sensor chop mode. Temperature sensor channel chop control signal	61	50
+TEMPSENS	0	Enable	0x0	R/W	0=Disable temperature sensor;1=Enable temperature sensor. Temperature sensor enable. AFECON, Bit 12 overrides this bit	Unused. Temperature sensor enable. AFECON, Bit 12 overrides this	62	50
+ADCCON	31:29	Reserved	0x0	R			62	51
+ADCCON	28:19	not specified	not specified	not specified			62	51
+ADCCON	18:16	GNPGA	0x0	R/W	0=1×;1=1.5×;2=2×;3=4×;4,5=9×	PGA gain setup	62	51
+ADCCON	15	GNOFSELPGA	0x0	R/W	0=DC offset cancellation disabled;1=Enable dc offset cancellation. When the PGA is enabled, only a gain value of 4 is supported	Internal offset/gain cancellation	62	51
+ADCCON	14:13	Reserved	0x0	R/W			62	51
+ADCCON	12:8	MUXSELN	0x0	R/W	0=Floating input;1=High speed TIA negative input;2=Low power TIA negative input;3=reserved;4=AIN0;5=AIN1;6=AIN2;7=AIN3/BUF_VREF1V8;8=VBIAS_CAP;9=reserved;10=reserved;11=Temperature sensor negative output. TEMPSEN_N;12=AIN4/LPF0;13=reserved;14=AIN6. (AD5940 only);15=reserved;16=VZERO0—Measured at VZERO pin;17=VBIAS0—Measured at VBIAS pin;18=reserved;19=reserved;20=Negative node of excitation amplifier;21=reserved;22=reserved	Select signals for the ADC input multiplexer as negative input	62	51
+ADCCON	7:6	Reserved	0x0	R			63	51
+ADCCON	5:0	MUXSELP	0x0	R/W	0=Floating input;1=High speed TIA positive signal;2=Reserved;3=reserved;4=AIN0;5=AIN1;6=AIN2;7=AIN3/BUF_VREF1V8;8=AVDD/2;9=DVDD/2;10=AVDD_REG/2;11=Internal temperature sensor;12=VBIAS_CAP;13=Voltage at DE0—Measured at pin;14=Voltage at SE0—Measured at pin;15=AFE3;16=1.25 V. The internal 2.5 V reference buffer output divided by 2;17=reserved;18=HSDAC 1.8 V internal reference. It is only available when both AFECON.BIT20 and AFECON.BIT6 are set;19=Negative terminal of internal temperature sensor (TEMPSENS_N);20=Voltage of AIN4/LPF0 pin;21=Reserved;22=AIN6 (AD5940 only);23=VZERO0—Measured at VZERO pin;24=VBIAS0—Measured at VBIAS pin;25=Voltage on CE0 pin, VCE0;26=Voltage on RE0 pin, VRE0;27=Voltage of AFE4 pin;28=reserved;29=Voltage of AFE1 pin;30=Voltage of AFE2 pin;31=VCE0 divide by 2;32=reserved;33=Low power TIA positive output, LPTIA_P;34=reserved;35=AGND_REF;36=Buffered voltage of excitation buffer P node	Select signals for the ADC input multiplexer as positive input	63	51
+REPEATADCCNV	31:12	Reserved	0x0	R			63	52
+REPEATADCCNV	11:4	NUM	0x16	R/W	1=1 conversion;0xFF=256 conversions	Repeat value. Writing 0 to causes unpredictable operation	64	52
+REPEATADCCNV	3:1	Reserved	0x0	R			64	52
+REPEATADCCNV	0	EN_P enable	0x0	R/W	0=Disable repeat ADC conversions;1=Enable repeat ADC conversions		64	52
+ADCBUFCON	31:9	Reserved	0x0	R			64	53
+ADCBUFCON	8:4	AMPDIS	0x10	R/W		1 powers off selected amplifier. Bits 8..4: offset-cancel, ADC buffer, PGA, front-end +, front-end −.	64	53
+ADCBUFCON	3:0	CHOPDIS	0x0	R/W		1 disables chopping. Bits 3..0: offset-cancel, ADC buffer, PGA, front-end. Clear below 80 kHz; set above.	64	53
+ADCOFFSETLPTIA	31:15	Reserved	0x0	R			65	56
+ADCOFFSETLPTIA	14:0	Value	0x0	R/W		Signed 15-bit two’s-complement offset; 0.25 ADC LSB/code. Unlock CALDATLOCK.	65	56
+ADCGNLPTIA	31:15	Reserved	0x0	R			65	57
+ADCGNLPTIA	14:0	Value	0x4000	R/W		Gain multiplier = unsigned code / 16384 (0x4000 nominal; 0 illegal). Unlock CALDATLOCK.	65	57
+ADCOFFSETHSTIA	31:15	Reserved	0x0	R			66	58
+ADCOFFSETHSTIA	14:0	Value	0x0	R/W		Signed 15-bit two’s-complement offset; 0.25 ADC LSB/code. Unlock CALDATLOCK.	66	58
+ADCGAINHSTIA	31:15	Reserved	0x0	R			66	59
+ADCGAINHSTIA	14:0	Value	0x4000	R/W		Gain multiplier = unsigned code / 16384 (0x4000 nominal; 0 illegal). Unlock CALDATLOCK.	66	59
+ADCOFFSETGN1	31:15	Reserved	0x0	R			66	60
+ADCOFFSETGN1	14:0	Value	0x0	R/W		Signed 15-bit two’s-complement offset; 0.25 ADC LSB/code. Unlock CALDATLOCK.	66	60
+ADCGAINGN1	31:15	Reserved	0x0	R			67	61
+ADCGAINGN1	14:0	Value	0x4000	R/W		Gain multiplier = unsigned code / 16384 (0x4000 nominal; 0 illegal). Unlock CALDATLOCK.	67	61
+ADCOFFSETGN1P5	31:15	Reserved	0x0	R			67	62
+ADCOFFSETGN1P5	14:0	Value	0x0	R/W		Signed 15-bit two’s-complement offset; 0.25 ADC LSB/code. Unlock CALDATLOCK.	67	62
+ADCGAINGN1P5	31:15	Reserved	0x0	R			67	63
+ADCGAINGN1P5	14:0	Value	0x4000	R/W		Gain multiplier = unsigned code / 16384 (0x4000 nominal; 0 illegal). Unlock CALDATLOCK.	67	63
+ADCOFFSETGN2	31:15	Reserved	0x0	R			68	64
+ADCOFFSETGN2	14:0	Value	0x0	R/W		Signed 15-bit two’s-complement offset; 0.25 ADC LSB/code. Unlock CALDATLOCK.	68	64
+ADCGAINGN2	31:15	Reserved	0x0	R			68	65
+ADCGAINGN2	14:0	Value	0x4000	R/W		Gain multiplier = unsigned code / 16384 (0x4000 nominal; 0 illegal). Unlock CALDATLOCK.	68	65
+ADCOFFSETGN4	31:15	Reserved	0x0	R			68	66
+ADCOFFSETGN4	14:0	Value	0x0	R/W		Signed 15-bit two’s-complement offset; 0.25 ADC LSB/code. Unlock CALDATLOCK.	68	66
+ADCGAINGN4	31:15	Reserved	0x0	R			69	67
+ADCGAINGN4	14:0	Value	0x4000	R/W		Gain multiplier = unsigned code / 16384 (0x4000 nominal; 0 illegal). Unlock CALDATLOCK.	69	67
+ADCOFFSETGN9	31:15	Reserved	0x0	R			69	68
+ADCOFFSETGN9	14:0	Value	0x0	R/W		Signed 15-bit two’s-complement offset; 0.25 ADC LSB/code. Unlock CALDATLOCK.	69	68
+ADCGAINGN9	31:15	Reserved	0x0	R			70	69
+ADCGAINGN9	14:0	Value	0x4000	R/W		Gain multiplier = unsigned code / 16384 (0x4000 nominal; 0 illegal). Unlock CALDATLOCK.	70	69
+ADCOFFSETTEMPSENS	31:15	Reserved	0x0	R			70	70
+ADCOFFSETTEMPSENS	14:0	Value	0x0	R/W		Signed 15-bit two’s-complement offset; 0.25 ADC LSB/code. Unlock CALDATLOCK.	70	70
+ADCGAINTEMPSENS	31:15	Reserved	0x0	R			70	71
+ADCGAINTEMPSENS	14:0	GAINTEMPSENS	0x4000	R/W		Gain multiplier = unsigned code / 16384 (0x4000 nominal; 0 illegal). Unlock CALDATLOCK.	70	71
+ADCMIN	31:16	Reserved	0x0	R			71	73
+ADCMIN	15:0	MINVAL	0x0	R/W		Sample below threshold asserts IRQ bit 4.	71	73
+ADCMINSM	31:16	Reserved	0x0	R			71	74
+ADCMINSM	15:0	MINCLRVAL	0x0	R/W		Minimum comparator releases above ADCMIN+ADCMINSM.	71	74
+ADCMAX	31:16	Reserved	0x0	R			71	75
+ADCMAX	15:0	MAXVAL	0x0	R/W		Sample above threshold asserts IRQ bit 5 per adjacent register and interrupt descriptions; Table 75 reverses the comparison.	71	75
+ADCMAXSMEN	31:16	Reserved	0x0	R			71	76
+ADCMAXSMEN	15:0	MAXSWEN	0x0	R/W		Maximum comparator releases below ADCMAX−ADCMAXSMEN.	72	76
+ADCDELTA	31:16	Reserved	0x0	R			72	77
+ADCDELTA	15:0	DELTAVAL	0x0	R/W		Consecutive sample difference over limit asserts IRQ bit 6.	72	77
+STATSVAR	31	Reserved	0x0	R			72	79
+STATSVAR	30:0	Variance	0x0	R		Statistical variance value. This value indicates the spread from the mean value	72	79
+STATSCON	31:12	Reserved	0x0	R			72	80
+STATSCON	11:7	STDDEV	0x0	R/W		Standard deviation configuration	72	80
+STATSCON	6:4	SAMPLENUM	0x0	R/W	0=128 samples;1=64 samples;2=32 samples;3=16 samples;4=8 samples	Sample size. set the number of ADC samples used for each statistic calculation	72	80
+STATSCON	3:1	Reserved	0x0	R/W			72	80
+STATSCON	0	STATSEN	0x0	R/W	0=Disable statistics;1=Enable statistics	Statistics enable	73	80
+STATSMEAN	31:16	Reserved	0x0	R			73	81
+STATSMEAN	15:0	Mean	0x0	R		Mean output. form the mean value calculated for the number of ADC samples set by STATSCON, Bits[6:4]	73	81
+SWCON	31:19	Reserved	0x0	R			77	83
+SWCON	18	T10CON	0x0	R/W	1=T10 closed;0=T10 open		77	83
+SWCON	17	T9CON	0x0	R/W	1=T9 closed;0=T9 open		77	83
+SWCON	16	SWSOURCESEL	0x0	R/W	0=group selectors in SWCON;1=four SWFULLCON registers	Select/apply switch configuration. See REFERENCE.md.	77	83
+SWCON	15:12	TMUXCON	0xF	R/W	0=open all;1=T1 closed, others open;2=T2 closed, others open;3=T3 closed, others open;4=T4 closed, others open;5=T5 closed, others open;6=T6 closed, others open;7=T7 closed, others open;8=TR1 closed, others open;9=All switches closed;10..15=open all	Control of the Tx/TR1 switch mux. Does not include control of the T9 or T10 switch	77	83
+SWCON	11:8	NMUXCON	0xF	R/W	0=NL closed, others open;1=N1 closed, others open;2=N2 closed, others open;3=N3 closed, others open;4=N4 closed, others open;5=N5 closed, others open;6=N6 closed, others open;7=N7 closed, others open;8=reserved;9=N9 closed, others open;10=NR1 closed, others open;11..14=NL2 closed, others open;15=open all	Control of N switch mux	77	83
+SWCON	7:4	PMUXCON	0xF	R/W	0=PL closed, others open;1=PR0 closed, others open;2=P2 closed, others open;3=P3 closed, others open;4=P4 closed, others open;5=P5 closed, others open;6=P6 closed, others open;7=P7 closed, others open;8=P8 closed, others open;9=P9 closed, others open;10=reserved;11=P11 closed, others open;12=reserved;13..14=PL2 closed, others open;15=open all	Control of Px/Pxx switch mux	77	83
+SWCON	3:0	DMUXCON	0xF	R/W	0=open all;1=DR0 closed, others open;2=D2 closed, others open;3=D3 closed, others open;4=D4 closed, others open;5=D5 closed, others open;6=D6 closed, others open;7=D7 closed, others open;8=D8 closed, others open;9=All switches closed;10..15=open all	Control of Dx/DR0 switch mux	78	83
+DSWFULLCON	31:8	Reserved	0x0	R			78	84
+DSWFULLCON	7	D8	0x0	R/W	0=open;1=closed	the D-node of the excitation amplifier ↔ the AFE3	78	84
+DSWFULLCON	6	D7	0x0	R/W	0=open;1=closed	the D-node of the excitation amplifier ↔ the SE0	78	84
+DSWFULLCON	5	Reserved	0x0	R/W			78	84
+DSWFULLCON	4	D5	0x0	R/W	0=open;1=closed	the data out node of the excitation amplifier ↔ the CE0	78	84
+DSWFULLCON	3	D4	0x0	R/W	0=open;1=closed	the data out node of the excitation amplifier ↔ the AIN3	78	84
+DSWFULLCON	2	D3	0x0	R/W	0=open;1=closed	the data out node of the excitation amplifier ↔ the AIN2	78	84
+DSWFULLCON	1	D2	0x0	R/W	0=open;1=closed	the data out node of the excitation amplifier ↔ the AIN1	79	84
+DSWFULLCON	0	DR0	0x0	R/W	0=open;1=closed	the data out node of the excitation amplifier ↔ the RCAL0	79	84
+NSWFULLCON	31:12	Reserved	0x0	R			79	85
+NSWFULLCON	11	NL2	0x0	R/W	0=Switch open;1=Switch closed	Control of the NL2 switch. If is set, NL2 is closed. If is not set, NL2 is open	79	85
+NSWFULLCON	10	NL	0x0	R/W	0=Switch open;1=Switch closed	Control of the NL switch. If is set, NL is closed. If is not set, NL is open. shorts the negative node of the excitation amplifier to the inverting input of the high speed TIA	79	85
+NSWFULLCON	9	NR1	0x0	R/W	0=open;1=closed	excitation amp − ↔ the RCAL1	79	85
+NSWFULLCON	8	N9	0x0	R/W	0=open;1=closed	excitation amp − ↔ the SE0, bypassing the RLOAD_SE0 resistor	79	85
+NSWFULLCON	7	Reserved	not specified	not specified			79	85
+NSWFULLCON	6	N7	0x0	R/W	0=open;1=closed	excitation amp − ↔ the AFE3 via the RLOAD_AFE3 resistor	79	85
+NSWFULLCON	5	N6	0x0	R/W	0=open;1=closed	excitation amp − ↔ SE0	79	85
+NSWFULLCON	4	N5	0x0	R/W	0=open;1=closed	excitation amp − ↔ the SE0 via RLOAD_SE0	79	85
+NSWFULLCON	3	N4	0x0	R/W	0=open;1=closed	excitation amp − ↔ the AIN3	79	85
+NSWFULLCON	2	N3	0x0	R/W	0=open;1=closed	excitation amp − ↔ the AIN2	80	85
+NSWFULLCON	1	N2	0x0	R/W	0=open;1=closed	excitation amp − ↔ the AIN1	80	85
+NSWFULLCON	0	N1	0x0	R/W	0=open;1=closed	excitation amp − ↔ the AIN0	80	85
+PSWFULLCON	31:15	Reserved	0x0	R			80	86
+PSWFULLCON	14	PL2	0x0	R/W	0=Switch open;1=Switch closed	PL2 switch control	80	86
+PSWFULLCON	13	PL	0x0	R/W	0=Switch open;1=Switch closed	PL switch control. shorts the data out and positive nodes of the excitation amplifier together	80	86
+PSWFULLCON	12:11	Reserved	0x0	R/W			80	86
+PSWFULLCON	10	P11	0x0	R/W	0=open;1=closed	excitation amp + ↔ the CE0	80	86
+PSWFULLCON	9	Reserved	0x0	R/W			80	86
+PSWFULLCON	8	P9	0x0	R/W	0=open;1=closed	excitation amp + ↔ the AFE3	80	86
+PSWFULLCON	7	P8	0x0	R/W	0=open;1=closed	excitation amp + ↔ the DE0	80	86
+PSWFULLCON	6	P7	0x0	R/W	0=open;1=closed	excitation amp + ↔ the SE0	80	86
+PSWFULLCON	5	P6	0x0	R/W	0=open;1=closed	excitation amp + ↔ the AFE2	81	86
+PSWFULLCON	4	P5	0x0	R/W	0=open;1=closed	excitation amp + ↔ the RE0	81	86
+PSWFULLCON	3	P4	0x0	R/W	0=open;1=closed	excitation amp + ↔ the AIN3	81	86
+PSWFULLCON	2	P3	0x0	R/W	0=open;1=closed	excitation amp + ↔ the AIN2	81	86
+PSWFULLCON	1	P2	0x0	R/W	0=open;1=closed	excitation amp + ↔ the AIN1	81	86
+PSWFULLCON	0	PR0	0x0	R/W	0=open;1=closed	excitation amp + ↔ the RCAL0	81	86
+TSWFULLCON	31:12	Reserved	0x0	R			81	87
+TSWFULLCON	11	TR1	0x0	R/W	0=open;1=closed	the RCAL1 ↔ HSTIA −	81	87
+TSWFULLCON	10	Reserved	0x0	R/W			81	87
+TSWFULLCON	9	T10	0x0	R/W	0=open;1=closed	the DE0 ↔ HSTIA −	81	87
+TSWFULLCON	8	T9	0x0	R/W	0=Switch open. When open, the inverting input of the high speed TIA can be DE0 via the T10 switch;1=Switch closed. Ensure that T10 is open. The inverting input of the high speed TIA is determined by T1, T2, T3, T4, T5, and T6	Control of the T9 switch. Setting closes T9. The T9 open if is not set. This switch is used in conjunction with the T10 switch	81	87
+TSWFULLCON	7	Reserved	0x0	R/W			81	87
+TSWFULLCON	6	T7	0x0	R/W	0=Switch open;1=Switch closed	Control of the T7 switch. Setting closes T7. The T7 open if is not set	82	87
+TSWFULLCON	5	T6	0x0	R/W	0=Switch open;1=Switch closed	Control of the T6 switch. Setting closes T6. The T6 open if is not set. allows connection of the RCALx path to the DE0 input to calibrate the RLOAD_DE0 and RTIA_DE0 resistors	82	87
+TSWFULLCON	4	T5	0x0	R/W	0=open;1=closed	HSTIA − ↔ the SE0 via the T9 switch and RLOAD_SE0	82	87
+TSWFULLCON	3	T4	0x0	R/W	0=open;1=closed	HSTIA − ↔ the AIN3 via the T9 switch	82	87
+TSWFULLCON	2	T3	0x0	R/W	0=open;1=closed	HSTIA − ↔ the AIN2 via the T9 switch	82	87
+TSWFULLCON	1	T2	0x0	R/W	0=open;1=closed	HSTIA − ↔ the AIN1 via the T9 switch	82	87
+TSWFULLCON	0	T1	0x0	R/W	0=open;1=closed	HSTIA − ↔ the AIN0 via the T9 switch	82	87
+DSWSTA	31:7	Reserved	0x0	R			82	88
+DSWSTA	6	D7STA	0x0	R	0=open;1=closed		82	88
+DSWSTA	5	D6STA	0x0	R	0=open;1=closed		82	88
+DSWSTA	4	D5STA	0x0	R	0=open;1=closed		82	88
+DSWSTA	3	D4STA	0x0	R	0=open;1=closed		82	88
+DSWSTA	2	D3STA	0x0	R	0=open;1=closed		83	88
+DSWSTA	1	D2STA	0x0	R	0=open;1=closed		83	88
+DSWSTA	0	DR0STA	0x0	R	0=open;1=closed		83	88
+PSWSTA	31:15	Reserved	0x0	R			83	89
+PSWSTA	14	PL2STA	0x0	R	0=open;1=closed		83	89
+PSWSTA	13	PLSTA	0x0	R	0=open;1=closed		83	89
+PSWSTA	12	P13STA	0x0	R	0=open;1=closed		83	89
+PSWSTA	11	Reserved	0x0	R			83	89
+PSWSTA	10	P11STA	0x0	R	0=open;1=closed		83	89
+PSWSTA	9	Reserved	0x0	R			83	89
+PSWSTA	8	P9STA	0x0	R	0=open;1=closed		83	89
+PSWSTA	7	P8STA	0x0	R	0=open;1=closed		83	89
+PSWSTA	6	P7STA	0x0	R	0=open;1=closed		83	89
+PSWSTA	5	P6STA	0x0	R	0=open;1=closed		83	89
+PSWSTA	4	P5STA	0x0	R	0=open;1=closed		83	89
+PSWSTA	3	P4STA	0x0	R	0=open;1=closed		84	89
+PSWSTA	2	P3STA	0x0	R	0=open;1=closed		84	89
+PSWSTA	1	P2STA	0x0	R	0=open;1=closed		84	89
+PSWSTA	0	PR0STA	0x0	R	0=open;1=closed		84	89
+NSWSTA	31:12	Reserved	0x0	R			84	90
+NSWSTA	11	NL2STA	0x0	R	0=open;1=closed		84	90
+NSWSTA	10	NLSTA	0x0	R	0=open;1=closed		84	90
+NSWSTA	9	NR1STA	0x0	R	0=open;1=closed		84	90
+NSWSTA	8	N9STA	0x0	R	0=open;1=closed		84	90
+NSWSTA	7	Reserved	0x0	R			84	90
+NSWSTA	6	N7STA	0x0	R	0=open;1=closed		84	90
+NSWSTA	5	N6STA	0x0	R	0=open;1=closed		84	90
+NSWSTA	4	N5STA	0x0	R	0=open;1=closed		84	90
+NSWSTA	3	N4STA	0x0	R	0=open;1=closed		84	90
+NSWSTA	2	N3STA	0x0	R	0=open;1=closed		85	90
+NSWSTA	1	N2STA	0x0	R	0=open;1=closed		85	90
+NSWSTA	0	N1STA	0x0	R	0=open;1=closed		85	90
+TSWSTA	31:12	Reserved	0x0	R			85	91
+TSWSTA	11	TR1STA	0x0	R	0=open;1=closed		85	91
+TSWSTA	10	Reserved	0x0	R			85	91
+TSWSTA	9	T10STA	0x0	R	0=open;1=closed		85	91
+TSWSTA	8	T9STA	0x0	R	0=open;1=closed		85	91
+TSWSTA	7	Reserved	0x0	R			85	91
+TSWSTA	6	T7STA	0x0	R	0=open;1=closed		85	91
+TSWSTA	5	T6STA	0x0	R	0=open;1=closed		85	91
+TSWSTA	4	T5STA	0x0	R	0=open;1=closed		85	91
+TSWSTA	3	T4STA	0x0	R	0=open;1=closed		85	91
+TSWSTA	2	T3STA	0x0	R	0=open;1=closed		85	91
+TSWSTA	1	T2STA	0x0	R	0=open;1=closed		85	91
+TSWSTA	0	T1STA	0x0	R	0=open;1=closed		86	91
+BUFSENCON	31:9	Reserved	0x0	R			87	92
+BUFSENCON	8	V1P8THERMSTEN	0x0	R/W	0=Disable 1.82 V buffered reference output;1=Enable 1.82 V buffered reference output	Buffered reference output. Buffered output to the AIN3/BUF_VREF1V82 pin	87	92
+BUFSENCON	7	Reserved	0x0	R			87	92
+BUFSENCON	6	V1P1LPADCCHGDIS	0x0	R/W	0=open;1=discharge 1.11 V capacitor	1.11 V reference capacitor discharge switch; leave open in normal operation.	87	92
+BUFSENCON	5	V1P1LPADCEN	0x1	R/W	0=Disable 1.11 V low power reference buffer of the ADC;1=Enable 1.11 V low power reference buffer of the ADC	ADC 1.11 V low power common-mode buffer (optional). Use the high speed or low power reference buffer	87	92
+BUFSENCON	4	V1P1HSADCEN	0x1	R/W	0=Disable 1.11 V, high speed, common-mode buffer;1=Enable 1.11 V, high speed, common-mode buffer (recommended value for normal ADC operation)	Enable 1.11 V, high speed, common-mode buffer. controls the buffer for the 1.11 V common-mode voltage source to the ADC input stage	88	92
+BUFSENCON	3	V1P8HSADCCHGDIS	0x0	R/W	0=open;1=discharge 1.82 V capacitor	1.82 V ADC reference capacitor discharge switch; leave open in normal operation.	88	92
+BUFSENCON	2	V1P8LPADCEN	0x1	R/W	0=Disable low power 1.82 V reference buffer;1=Enable low power 1.82 V reference buffer (recommended value). This setting speeds up the settling time when exiting a power-down state	ADC 1.82 V low power reference buffer	88	92
+BUFSENCON	1	V1P8HSADCILIMITEN	0x1	R/W	0=Disable buffer current limit;1=Enable buffer current limit (recommended value)	High speed ADC input current limit. protects the ADC input buffer	88	92
+BUFSENCON	0	V1P8HSADCEN	0x1	R/W	0=Disable 1.82 V high speed ADC reference buffer;1=Enable 1.82 V high speed ADC reference buffer	High power 1.82 V reference buffer. Enable the reference buffer for normal ADC conversions	88	92
+SEQCON	31:16	Reserved	0x0	R			93	95
+SEQCON	15:8	SEQWRTMR	0x0	R/W		ACLK divider for write-command timing only; wait commands unaffected.	93	95
+SEQCON	7:5	Reserved	0x0	R			93	95
+SEQCON	4	SEQHALT	0x0	R/W	0=Normal execution;1=Execution halted	Debug halt of sequencer, FIFO and DSP interface.	93	95
+SEQCON	3:2	Reserved	0x0	R			93	95
+SEQCON	1	SEQHALTFIFOEMPTY	0x1	R/W	1=Sequencer stops if command FIFO is empty and sequencer attempts to read (in an underflow condition);0=Sequencer continues to attempt to read, even if the FIFO is empty	Stops on command-queue underflow when enabled.	93	95
+SEQCON	0	SEQEN	0x0	R/W	0=Sequencer disabled;1=Sequencer enabled	Enable sequencer. If is set to 1, the sequencer reads from the command FIFO and executes the commands	93	95
+FIFOCON	31:16	RESERVED	0x0	R			94	96
+FIFOCON	15:13	DATAFIFOSRCSEL	0x0	R/W	0,1,6,7=corrected ADC via sinc3;2=DFT signed 18-bit real and imaginary;3=sinc2 16-bit;4=variance 30-bit in two words;5=mean 16-bit		94	96
+FIFOCON	12	Reserved	0x1	R/W			94	96
+FIFOCON	11	DATAFIFOEN	0x0	R/W	0=reset pointers and block transfers;1=enabled	Data FIFO enable	94	96
+FIFOCON	10:0	Reserved	0x0	R/W			94	96
+SEQCRC	31:8	Reserved	0x0	R			94	97
+SEQCRC	7:0	CRC	0x1	R		Sequencer command CRC value. The algorithm used is CRC-8	94	97
+SEQTIMEOUT	31:30	Reserved	0x0	R			94	98
+SEQTIMEOUT	29:0	Timeout	0x0	R		Current value of the sequencer timeout counter	94	98
+DATAFIFORD	31:0	DATAFIFOOUT	0x0	R		Data FIFO read. If the data FIFO is empty, a read of returns 0x00000000	94	99
+CMDFIFOWRITE	31:0	CMDFIFOIN	0x0	W		Command FIFO write. If the command FIFO is written when full, the write is ignored and all current commands are not affected	95	100
+SEQSLPLOCK	31:20	Reserved	0x0	R			95	101
+SEQSLPLOCK	19:0	SEQ_SLP_PW	0x0	R/W	0x0000=Write any value other than 0xA47E5 to lock the SEQTRGSLP register;0xA47E5=Write this value to to unlock the SEQTRGSLP register	Password for the SEQTRGSLP . prevent the sequencer from accidentally triggering a sleep state	95	101
+SEQTRGSLP	31:1	Reserved	0x0	R			95	102
+SEQTRGSLP	0	TRGSLP	0x0	R/W		Unlock SEQSLPLOCK first; write 1 as the final sequencer command to sleep.	95	102
+SEQ0INFO	31:27	Reserved	0x0	R			95	103
+SEQ0INFO	26:16	SEQ0INSTNUM	0x0	R/W		SEQ0 instruction number	95	103
+SEQ0INFO	15:11	Reserved	0x0	R			95	103
+SEQ0INFO	10:0	SEQ0STARTADDR	0x0	R/W		SEQ0 start address	95	103
+SEQ2INFO	31:27	Reserved	0x0	R			95	104
+SEQ2INFO	26:16	SEQ2INSTNUM	0x0	R/W		SEQ2 instruction number	96	104
+SEQ2INFO	15:11	Reserved	0x0	R			96	104
+SEQ2INFO	10:0	SEQ2STARTADDR	0x0	R/W		SEQ2 start address	96	104
+CMDFIFOWADDR	31:11	Reserved	0x0	R			96	105
+CMDFIFOWADDR	10:0	WADDR	0x0	R/W		Write address. are the address in SRAM in which to store the command	96	105
+CMDDATACON	31:12	Reserved	0x0	R			96	106
+CMDDATACON	11:9	DATAMEMMDE	0x2	R/W	2=FIFO mode;3=Stream mode	Data FIFO mode select	96	106
+CMDDATACON	8:6	DATA_MEM_SEL	0x0	R/W	0=reserved;1=2 kB SRAM;2=4 kB SRAM;3=6 kB SRAM	Data FIFO size select	96	106
+CMDDATACON	5:3	CMDMEMMDE	0x2	R/W	1=Memory mode;2=reserved;3=reserved	Command FIFO mode	96	106
+CMDDATACON	2:0	CMD_MEM_SEL	0x0	R/W	0x0=reserved;0x1=2 kB SRAM;0x2=4 kB SRAM;0x3=6 kB SRAM	Command memory select	96	106
+DATAFIFOTHRES	31:27	Reserved	0x0	R			96	107
+DATAFIFOTHRES	26:16	HIGHTHRES	0x0	R/W		High threshold	96	107
+DATAFIFOTHRES	15:0	Reserved	0x0	R			96	107
+SEQ3INFO	31:27	Reserved	0x0	R			97	108
+SEQ3INFO	26:16	INSTNUM	0x0	R/W		SEQ3 instruction number	97	108
+SEQ3INFO	15:11	Reserved	0x0	R			97	108
+SEQ3INFO	10:0	STARTADDR	0x0	R/W		SEQ3 start address	97	108
+SEQ1INFO	31:27	Reserved	0x0	R			97	109
+SEQ1INFO	26:16	SEQ1INSTNUM	0x0	R/W		SEQ1 instruction number	97	109
+SEQ1INFO	15:11	Reserved	0x0	R			97	109
+SEQ1INFO	10:0	SEQ1STARTADDR	0x0	R/W		SEQ1 start address	97	109
+FIFOCNTSTA	31:27	Reserved	0x0	R			97	110
+FIFOCNTSTA	26:16	DATAFIFOCNTSTA[10:0]	0x0	R		Current number of words in the data FIFO	97	110
+FIFOCNTSTA	15:0	Reserved	0x0	R			97	110
+SYNCEXTDEVICE	31:8	Reserved	0x0	R			97	111
+SYNCEXTDEVICE	7:0	Sync	0x0	R/W		One value bit per GPIO selected for sequencer output in GP0CON.	97	111
+TRIGSEQ	15:4	Reserved	0x0	R			97	112
+TRIGSEQ	3	TRIG3	0x0	R/W		Trigger Sequence 3	97	112
+TRIGSEQ	2	TRIG2	0x0	R/W		Trigger Sequence 2	98	112
+TRIGSEQ	1	TRIG1	0x0	R/W		Trigger Sequence 1	98	112
+TRIGSEQ	0	TRIG0	0x0	R/WS		Trigger Sequence 0	98	112
+WGCON	31:6	Reserved	0x0	R			100	114
+WGCON	5	DACGAINCAL	0x1	R/W	0=Bypass DAC gain correction;1=Perform DAC gain correction	Bypass DAC gain. Use the DAC gain calculated during the Analog Devices factory trim and stored in the DACGAIN	100	114
+WGCON	4	DACOFFSETCAL	0x1	R/W	0=bypass;1=apply offset correction	Select offset bank by attenuation and LP/HP mode. Table 114 misidentifies the attenuation selector as LPDACCON0[0], cf. Table 29.	100	114
+WGCON	3	Reserved	0x0	R			100	114
+WGCON	2:1	TYPESEL	0x0	R/W	0=HSDACDAT;2=sine;3=trapezoid	select the type of waveform	100	114
+WGCON	0	TRAPRSTEN	0x0	W	0=Disable reset of the trapezoid waveform generator;1=Enable reset of the trapezoid waveform generator	Immediate self-clearing reset to Delay 1/DC Level 1.	100	114
+WGDCLEVEL1	31:12	Reserved	0x0	R			100	115
+WGDCLEVEL1	11:0	TRAPDCLEVEL1	0x0	R/W		DC Level 1 value for trapezoid waveform generation	100	115
+WGDCLEVEL2	31:12	Reserved	0x0	R			101	116
+WGDCLEVEL2	11:0	TRAPDCLEVEL2	0x0	R/W		DC Level 2 value for trapezoid waveform generation	101	116
+SEQCNT	31:16	Reserved	0x0	R			101	117
+SEQCNT	15:0	Count	0x0	R/W1		Counts executed commands; write 1 to clear this count and SEQCRC.	101	117
+WGDELAY1	31:20	Reserved	0x0	R			101	118
+WGDELAY1	19:0	DELAY1	0x0	R/W		Delay 1 value for trapezoid waveform generation. The unit of time is the DAC update rate	101	118
+WGSLOPE1	31:20	Reserved	0x0	R			101	119
+WGSLOPE1	19:0	SLOPE1	0x0	R/W		Slope 1 value for trapezoid waveform generation. The unit of time is the DAC update rate. For trapezoid generation, the DAC update rate is fixed to 320 kHz	101	119
+WGDELAY2	31:20	Reserved	0x0	R			101	120
+WGDELAY2	19:0	DELAY2	0x0	R/W		Delay 2 value for trapezoid waveform generation. The unit of time is the DAC update rate. For trapezoid generation, the DAC update rate is fixed to 320 kHz	101	120
+WGSLOPE2	31:20	Reserved	0x0	R			102	121
+WGSLOPE2	19:0	SLOPE2	0x0	R/W		Slope 2 value for trapezoid waveform generation. The unit of time is the DAC update rate. For trapezoid generation, the DAC update rate is fixed to 320 kHz	102	121
+WGFCW	31:24	Reserved	0x0	R			102	122
+WGFCW	23:0	SINEFCW	0x0	R/W		fOUT = ACLK×FCW/2^30. For coherent DFT use integer fOUT×N/fDFT.	102	122
+WGPHASE	31:20	Reserved	0x0	R		Reserved. 220	102	123
+WGPHASE	19:0	SINEOFFSET	0x0	R/W		Code = phase_degrees×2^20/360; set before TYPESEL and WAVEGENEN.	102	123
+WGOFFSET	31:12	Reserved	0x0	R			102	124
+WGOFFSET	11:0	SINEOFFSET	0x0	R/W		Signed two’s-complement additive code; set before waveform enable.	102	124
+WGAMPLITUDE	31:11	Reserved	0x0	R			103	125
+WGAMPLITUDE	10:0	SINEAMPLITUDE	0x0	R/W		Unsigned amplitude code before HSDAC gains; set before waveform enable.	103	125
+CON	15:7	Reserved	0x0	R			108	131
+CON	6	MSKTRG	0x0	R/W		Blocks wake-timer requests to the sequencer.	108	131
+CON	5:4	RESERVED	0x0	R			108	131
+CON	3:1	ENDSEQ	0x0	R/W	0=A;1=B;2=C;3=D;4=E;5=F;6=G;7=H	Final schedule slot before returning to A.	108	131
+CON	0	EN	0x0	R/W	0=Enable sleep and wake-up timer;1=Disable sleep and wake-up timer	Sleep and wake-up timer enable	109	131
+SEQORDER	15:14	SEQH	0x0	R/W	0=SEQ0;1=SEQ1;2=SEQ2;3=SEQ3	Sequence H configuration. select SEQ0, SEQ1, SEQ2, or SEQ3 for Timer Sequence H	109	132
+SEQORDER	13:12	SEQG	0x0	R/W	0=SEQ0;1=SEQ1;2=SEQ2;3=SEQ3	Sequence G configuration. select SEQ0, SEQ1, SEQ2, or SEQ3 for Timer Sequence G	109	132
+SEQORDER	11:10	SEQF	0x0	R/W	0=SEQ0;1=SEQ1;2=SEQ2;3=SEQ3	Sequence F configuration. select SEQ0, SEQ1, SEQ2, or SEQ3 for Timer Sequence F	109	132
+SEQORDER	9:8	SEQE	0x0	R/W	0=SEQ0;1=SEQ1;2=SEQ2;3=SEQ3	Sequence E configuration. select SEQ0, SEQ1, SEQ2, or SEQ3 for Timer Sequence E	109	132
+SEQORDER	7:6	SEQD	0x0	R/W	0=SEQ0;1=SEQ1;2=SEQ2;3=SEQ3	Sequence D configuration. select SEQ0, SEQ1, SEQ2, or SEQ3 for Timer Sequence D	109	132
+SEQORDER	5:4	SEQC	0x0	R/W	0=SEQ0;1=SEQ1;2=SEQ2;3=SEQ3	Sequence C configuration. select SEQ0, SEQ1, SEQ2, or SEQ3 for Timer Sequence C	109	132
+SEQORDER	3:2	SEQB	0x0	R/W	0=SEQ0;1=SEQ1;2=SEQ2;3=SEQ3	Sequence B configuration. select SEQ0, SEQ1, SEQ2, or SEQ3 for Timer Sequence B	109	132
+SEQORDER	1:0	SEQA	0x0	R/W	0=SEQ0;1=SEQ1;2=SEQ2;3=SEQ3	Sequence A configuration. select SEQ0, SEQ1, SEQ2, or SEQ3 for Timer Sequence A	110	132
+SEQ0WUPL,SEQ1WUPL,SEQ2WUPL,SEQ3WUPL	15:0	WAKEUPTIME0[15:0]	0xFFFF	R/W		Split 20-bit wake/sleep counter; see wake timer timing in REFERENCE.md.	110	133
+SEQ0WUPH,SEQ1WUPH,SEQ2WUPH,SEQ3WUPH	15:4	Reserved	0x0	R			110	134
+SEQ0WUPH,SEQ1WUPH,SEQ2WUPH,SEQ3WUPH	3:0	WAKEUPTIME0[19:16]	0xF	R/W		Split 20-bit wake/sleep counter; see wake timer timing in REFERENCE.md.	110	134
+SEQ0SLEEPL,SEQ1SLEEPL,SEQ2SLEEPL,SEQ3SLEEPL	15:0	SLEEPTIME0[15:0]	0xFFFF	R/W		Split 20-bit wake/sleep counter; see wake timer timing in REFERENCE.md.	111	135
+SEQ0SLEEPH,SEQ1SLEEPH,SEQ2SLEEPH,SEQ3SLEEPH	15:4	Reserved	0x0	R			111	136
+SEQ0SLEEPH,SEQ1SLEEPH,SEQ2SLEEPH,SEQ3SLEEPH	3:0	SLEEPTIME0[19:16]	0xF	R/W		Split 20-bit wake/sleep counter; see wake timer timing in REFERENCE.md.	111	136
+TMRCON	15:1	Reserved	0x0	R			111	137
+TMRCON	0	TMRINTEN	0x0	R/W	0=Wake-up timer disabled;1=Wake-up timer enabled	Wake-up timer enable. Set before entering hibernate mode to enable the ability of the sleep and wake-up timer to wake up the chip	111	137
+INTCPOL	31:1	Reserved	0x0	R			113	140
+INTCPOL	0	INTPOL	0x0	R/W	0=Output negative edge interrupt;1=Output positive edge interrupt	Interrupt polarity	113	140
+INTCCLR	31	INTCLR31	0x0	W	1=clear	sequencer conflict	113	141
+INTCCLR	30	Reserved	0x0	W			113	141
+INTCCLR	29	INTCLR29	0x0	W	1=clear	statistics outlier	113	141
+INTCCLR	28	Reserved	0x0	W			113	141
+INTCCLR	27	INTCLR27	0x0	W	1=clear	data FIFO underflow	113	141
+INTCCLR	26	INTCLR26	0x0	W	1=clear	data FIFO overflow	113	141
+INTCCLR	25	INTCLR25	0x0	W	1=clear	data FIFO threshold	113	141
+INTCCLR	24	INTCLR24	0x0	W	1=clear	data FIFO empty	113	141
+INTCCLR	23	INTCLR23	0x0	W	1=clear	data FIFO full	113	141
+INTCCLR	22	Reserved	0x0	W			113	141
+INTCCLR	21:18	not specified	not specified	not specified			113	141
+INTCCLR	17	INTCLR17	0x0	W	1=clear	sequencer timeout error	113	141
+INTCCLR	16	INTCLR16	0x0	W	1=clear	sequencer timeout completed	113	141
+INTCCLR	15	INTCLR15	0x0	W	1=clear	end of sequence	113	141
+INTCCLR	14	Reserved	0x0	W			113	141
+INTCCLR	13	INTCLR13	0x0	W	1=clear	bootload complete	113	141
+INTCCLR	12	INTCLR12	not applicable	not applicable	1=clear	custom 3	113	141
+INTCCLR	11	INTCLR11	not applicable	not applicable	1=clear	custom 2	113	141
+INTCCLR	10	INTCLR10	not applicable	not applicable	1=clear	custom 1	113	141
+INTCCLR	9	INTCLR9	not applicable	not applicable	1=clear	custom 0	113	141
+INTCCLR	8	INTCLR8	0x0	W	1=clear	variance ready	113	141
+INTCCLR	7	INTCLR7	0x0	W	1=clear	mean ready	113	141
+INTCCLR	6	INTCLR6	0x0	W	1=clear	ADC delta comparator	114	141
+INTCCLR	5	INTCLR5	0x0	W	1=clear	ADC maximum comparator	114	141
+INTCCLR	4	INTCLR4	0x0	W	1=clear	ADC minimum comparator	114	141
+INTCCLR	3	INTCLR3	0x0	W	1=clear	temperature ready	114	141
+INTCCLR	2	INTCLR2	0x0	W	1=clear	sinc2 ready	114	141
+INTCCLR	1	INTCLR1	0x0	W	1=clear	DFT ready	114	141
+INTCCLR	0	INTCLR0	0x0	W	1=clear	ADC ready	114	141
+INTCSEL0,INTCSEL1	31	INTSEL31	0x0	R/W	0=disable;1=enable	sequencer conflict	114	142
+INTCSEL0,INTCSEL1	30	Reserved	0x0	R/W			114	142
+INTCSEL0,INTCSEL1	29	INTSEL29	0x0	R/W	0=disable;1=enable	statistics outlier	114	142
+INTCSEL0,INTCSEL1	28	Reserved	0x0	R/W			114	142
+INTCSEL0,INTCSEL1	27	INTSEL27	0x0	R/W	0=disable;1=enable	data FIFO underflow	114	142
+INTCSEL0,INTCSEL1	26	INTSEL26	0x0	R/W	0=disable;1=enable	data FIFO overflow	114	142
+INTCSEL0,INTCSEL1	25	INTSEL25	0x0	R/W	0=disable;1=enable	data FIFO threshold	114	142
+INTCSEL0,INTCSEL1	24	INTSEL24	0x0	R/W	0=disable;1=enable	data FIFO empty	114	142
+INTCSEL0,INTCSEL1	23	INTSEL23	0x0	R/W	0=disable;1=enable	data FIFO full	114	142
+INTCSEL0,INTCSEL1	22:18	Reserved	0x0	R/W			114	142
+INTCSEL0,INTCSEL1	17	INTSEL17	0x0	R/W	0=disable;1=enable	sequencer timeout error	114	142
+INTCSEL0,INTCSEL1	16	INTSEL16	0x0	R/W	0=disable;1=enable	sequencer timeout completed	114	142
+INTCSEL0,INTCSEL1	15	INTSEL15	0x0	R/W	0=disable;1=enable	end of sequence	115	142
+INTCSEL0,INTCSEL1	14	Reserved	0x0	R/W			115	142
+INTCSEL0,INTCSEL1	13	INTSEL13	0x1	R/W	0=disable;1=enable	bootload complete	115	142
+INTCSEL0,INTCSEL1	12	INTSEL12	0x0	R/W	0=disable;1=enable	custom 3	115	142
+INTCSEL0,INTCSEL1	11	INTSEL11	0x0	R/W	0=disable;1=enable	custom 2	115	142
+INTCSEL0,INTCSEL1	10	INTSEL10	0x0	R/W	0=disable;1=enable	custom 1	115	142
+INTCSEL0,INTCSEL1	9	INTSEL9	0x0	R/W	0=disable;1=enable	custom 0	115	142
+INTCSEL0,INTCSEL1	8	INTSEL8	0x0	R/W	0=disable;1=enable	variance ready	115	142
+INTCSEL0,INTCSEL1	7	INTSEL7	0x0	R/W	0=disable;1=enable	mean ready	115	142
+INTCSEL0,INTCSEL1	6	INTSEL6	0x0	R/W	0=disable;1=enable	ADC delta comparator	115	142
+INTCSEL0,INTCSEL1	5	INTSEL5	0x0	R/W	0=disable;1=enable	ADC maximum comparator	115	142
+INTCSEL0,INTCSEL1	4	INTSEL4	0x0	R/W	0=disable;1=enable	ADC minimum comparator	115	142
+INTCSEL0,INTCSEL1	3	INTSEL3	0x0	R/W	0=disable;1=enable	temperature ready	115	142
+INTCSEL0,INTCSEL1	2	INTSEL2	0x0	R/W	0=disable;1=enable	sinc2 ready	115	142
+INTCSEL0,INTCSEL1	1	INTSEL1	0x0	R/W	0=disable;1=enable	DFT ready	115	142
+INTCSEL0,INTCSEL1	0	INTSEL0	0x0	R/W	0=disable;1=enable	ADC ready	115	142
+INTCFLAG0,INTCFLAG1	31	FLAG31	0x0	R	0=inactive;1=asserted	sequencer conflict	116	143
+INTCFLAG0,INTCFLAG1	30	Reserved	0x0	R			116	143
+INTCFLAG0,INTCFLAG1	29	FLAG29	0x0	R	0=inactive;1=asserted	statistics outlier	116	143
+INTCFLAG0,INTCFLAG1	28	Reserved	0x0	R			116	143
+INTCFLAG0,INTCFLAG1	27	FLAG27	0x0	R	0=inactive;1=asserted	data FIFO underflow	116	143
+INTCFLAG0,INTCFLAG1	26	FLAG26	0x0	R	0=inactive;1=asserted	data FIFO overflow	116	143
+INTCFLAG0,INTCFLAG1	25	FLAG25	0x0	R	0=inactive;1=asserted	data FIFO threshold	116	143
+INTCFLAG0,INTCFLAG1	24	FLAG24	0x0	R	0=inactive;1=asserted	data FIFO empty	116	143
+INTCFLAG0,INTCFLAG1	23	FLAG23	0x0	R	0=inactive;1=asserted	data FIFO full	116	143
+INTCFLAG0,INTCFLAG1	22:18	Reserved	0x0	R			116	143
+INTCFLAG0,INTCFLAG1	17	FLAG17	0x0	R	0=inactive;1=asserted	sequencer timeout error	116	143
+INTCFLAG0,INTCFLAG1	16	FLAG16	0x0	R	0=inactive;1=asserted	sequencer timeout completed	116	143
+INTCFLAG0,INTCFLAG1	15	FLAG15	0x0	R	0=inactive;1=asserted	end of sequence	116	143
+INTCFLAG0,INTCFLAG1	14	Reserved	0x0	R			116	143
+INTCFLAG0,INTCFLAG1	13	FLAG13	0x0	R	0=inactive;1=asserted	bootload complete	116	143
+INTCFLAG0,INTCFLAG1	12	FLAG12	0x0	R	0=inactive;1=asserted	custom 3	116	143
+INTCFLAG0,INTCFLAG1	11	FLAG11	0x0	R	0=inactive;1=asserted	custom 2	117	143
+INTCFLAG0,INTCFLAG1	10	FLAG10	0x0	R	0=inactive;1=asserted	custom 1	117	143
+INTCFLAG0,INTCFLAG1	9	FLAG9	0x0	R	0=inactive;1=asserted	custom 0	117	143
+INTCFLAG0,INTCFLAG1	8	FLAG8	0x0	R	0=inactive;1=asserted	variance ready	117	143
+INTCFLAG0,INTCFLAG1	7	FLAG7	0x0	R	0=inactive;1=asserted	mean ready	117	143
+INTCFLAG0,INTCFLAG1	6	FLAG6	0x0	R	0=inactive;1=asserted	ADC delta comparator	117	143
+INTCFLAG0,INTCFLAG1	5	FLAG5	0x0	R	0=inactive;1=asserted	ADC maximum comparator	117	143
+INTCFLAG0,INTCFLAG1	4	FLAG4	0x0	R	0=inactive;1=asserted	ADC minimum comparator	117	143
+INTCFLAG0,INTCFLAG1	3	FLAG3	0x0	R	0=inactive;1=asserted	temperature ready	117	143
+INTCFLAG0,INTCFLAG1	2	FLAG2	0x0	R	0=inactive;1=asserted	sinc2 ready	117	143
+INTCFLAG0,INTCFLAG1	1	FLAG1	0x0	R	0=inactive;1=asserted	DFT ready	117	143
+INTCFLAG0,INTCFLAG1	0	FLAG0	0x0	R	0=inactive;1=asserted	ADC ready	117	143
+AFEGENINTSTA	31:4	Reserved	0x1	R			118	144
+AFEGENINTSTA	3	CUSTOMINT3	0x0	R/W1C		General-Purpose Custom Interrupt 3. Set manually using the sequencer program. Write 1 to to trigger an interrupt	118	144
+AFEGENINTSTA	2	CUSTOMINT2	0x0	R/W1C		General-Purpose Custom Interrupt 2. Set manually using the sequencer program. Write 1 to to trigger an interrupt	118	144
+AFEGENINTSTA	1	CUSTOMINT1	0x0	R/W1C		General-Purpose Custom Interrupt 1. Set manually using the sequencer program. Write 1 to to trigger an interrupt	118	144
+AFEGENINTSTA	0	CUSTOMINT0	0x0	R/W1C		General-Purpose Custom Interrupt 0. Set manually using the sequencer program. Write 1 to to trigger an interrupt	118	144
+EI0CON	15	IRQ3EN	0x0	R/W	0=External Interrupt 3 disabled;1=External Interrupt 3 enabled	External Interrupt 3 enable . Set before placing the device in hibernate mode to enable the ability of GPIO3 to wake up the device	118	146
+EI0CON	14:12	IRQ3MDE	0x0	R/W	0=Rising edge;1=Falling edge;2=Rising or falling edge;3=High level;4=Low level;5=Falling edge (same as 001);6=Rising or falling edge (same as 010);7=High level (same as 011)	External Interrupt 3 mode	118	146
+EI0CON	11	IRQ2EN	0x0	R/W	0=External Interrupt 2 disabled;1=External Interrupt 2 enabled	External Interrupt 2 enable . Set before placing the device in hibernate mode to enable the ability of GPIO2 to wake up the device	118	146
+EI0CON	10:8	IRQ2MDE	0x0	R/W	0=Rising edge;1=Falling edge;2=Rising or falling edge;3=High level;4=Low level;5=Falling edge (same as 001);6=Rising or falling edge (same as 010);7=High level (same as 011)	External Interrupt 2 mode	119	146
+EI0CON	7	IRQ1EN	0x0	R/W	0=External Interrupt 1 disabled;1=External Interrupt 1 enabled	External Interrupt 1 enable . Set before placing the device in hibernate mode to enable the ability of GPIO1 to wake up the device	119	146
+EI0CON	6:4	IRQ1MDE	0x0	R/W	0=Rising edge;1=Falling edge;2=Rising or falling edge;3=High level;4=Low level;5=Falling edge (same as 001);6=Rising or falling edge (same as 010);7=High level (same as 011)	External Interrupt 1 mode	119	146
+EI0CON	3	IRQ0EN	0x0	R/W	0=External Interrupt 0 disabled;1=External Interrupt 0 enabled	External Interrupt 0 enable . Set before placing the device in hibernate mode to enable the ability of GPIO0 to wake up the device	119	146
+EI0CON	2:0	IRQ0MDE	0x0	R/W	0=Rising edge;1=Falling edge;2=Rising or falling edge;3=High level;4=Low level;5=Falling edge (same as 001);6=Rising or falling edge (same as 010);7=High level (same as 011)	External Interrupt 0 mode	119	146
+EI1CON	15	IRQ7EN	0x0	R/W	0=External Interrupt 7 disabled;1=External Interrupt 7 enabled	External Interrupt 7 enable . Set before placing the device in hibernate mode to enable the ability of GPIO7 to wake up the device	119	147
+EI1CON	14:12	IRQ7MDE	0x0	R/W	0=Rising edge;1=Falling edge;2=Rising or falling edge;3=High level;4=Low level;5=Falling edge (same as 001);6=Rising or falling edge (same as 010);7=High level (same as 011)	External Interrupt 7 mode	119	147
+EI1CON	11	IRQ6EN	0x0	R/W	0=External Interrupt 6 disabled;1=External Interrupt 6 enabled	External Interrupt 6 enable . Set before placing the device in hibernate mode to enable the ability of GPIO6 to wake up the device	120	147
+EI1CON	10:8	IRQ6MDE	0x0	R/W	0=Rising edge;1=Falling edge;2=Rising or falling edge;3=High level;4=Low level;5=Falling edge (same as 001);6=Rising or falling edge (same as 010);7=High level (same as 011)	External Interrupt 6 mode	120	147
+EI1CON	7	IRQ5EN	0x0	R/W	0=External Interrupt 5 disabled;1=External Interrupt 5 enabled	External Interrupt 5 enable . Set before placing the device in hibernate mode to enable the ability of GPIO5 to wake up the device	120	147
+EI1CON	6:4	IRQ5MDE	0x0	R/W	0=Rising edge;1=Falling edge;2=Rising or falling edge;3=High level;4=Low level;5=Falling edge (same as 001);6=Rising or falling edge (same as 010);7=High level (same as 011)	External Interrupt 5 mode	120	147
+EI1CON	3	IRQ4EN	0x0	R/W	0=External Interrupt 4 disabled;1=External Interrupt 4 enabled	External Interrupt 4 enable . Set before placing the device in hibernate mode to enable the ability of GPIO4 to wake up the device	120	147
+EI1CON	2:0	IRQ4MDE	0x0	R/W	0=Rising edge;1=Falling edge;2=Rising or falling edge;3=High level;4=Low level;5=Falling edge (same as 001);6=Rising or falling edge (same as 010);7=High level (same as 011)	External Interrupt 4 mode	120	147
+EI2CON	15:4	Reserved	0x0	R			121	148
+EI2CON	3	BUSINTEN	0x0	R/W	0=Bus interrupt wake-up disabled;1=Bus interrupt wake-up enabled	Bus interrupt detection enable . Set before placing the device in hibernate mode to enable the ability of the SPI to wake up the device	121	148
+EI2CON	2:0	BUSINTMDE	0x0	R/W	0=Rising edge;1=Falling edge;2=Rising or falling edge;3=High level;4=Low level;5=Falling edge (same as 001);6=Rising or falling edge (same as 010);7=High level (same as 011)	Bus interrupt detection mode	121	148
+EICLR	15	AUTCLRBUSEN	0x1	R/W		Enable autoclear of bus interrupt. Set to 1 to enable autoclear	121	149
+EICLR	14	AUTCLRIRQEN	0x1	R/W		Enable autoclear of External Interrupt 0 to External Interrupt 7. Set to 1 to enable autoclear	121	149
+EICLR	13:9	Reserved	0x0	R			121	149
+EICLR	8	BUSINT	0x0	R/W		Bus interrupt. Set to 1 to clear an internal interrupt flag. is cleared by the hardware	121	149
+EICLR	7	IRQ7	0x0	R/W		External Interrupt 7. Set to 1 to clear an internal interrupt flag. is cleared by the hardware	121	149
+EICLR	6	IRQ6	0x0	R/W		External Interrupt 6. Set to 1 to clear an internal interrupt flag. is cleared by the hardware	121	149
+EICLR	5	IRQ5	0x0	R/W		External Interrupt 5. Set to 1 to clear an internal interrupt flag. is cleared by the hardware	121	149
+EICLR	4	IRQ4	0x0	R/W		External Interrupt 4. Set to 1 to clear an internal interrupt flag. is cleared by the hardware	121	149
+EICLR	3	IRQ3	0x0	R/W		External Interrupt 3. Set to 1 to clear an internal interrupt flag. is cleared by the hardware	121	149
+EICLR	2	IRQ2	0x0	R/W		External Interrupt 2. Set to 1 to clear an internal interrupt flag. is cleared by the hardware	121	149
+EICLR	1	IRQ1	0x0	R/W		External Interrupt 1. Set to 1 to clear an internal interrupt flag. is cleared by the hardware	121	149
+EICLR	0	IRQ0	0x0	R/W		External Interrupt 0. Set to 1 to clear an internal interrupt flag. is cleared by the hardware	121	149
+GP0CON	15:14	PIN7CFG	0x0	R/W	0=GPIO;1=SEQ3 trigger in;2=SYNCEXTDEVICE[7] out;3=INT1 out		123	152
+GP0CON	13:12	PIN6CFG	0x0	R/W	0=GPIO;1=SEQ2 trigger in;2=SYNCEXTDEVICE[6] out;3=INT0 out		123	152
+GP0CON	11:10	PIN5CFG	0x0	R/W	0=GPIO;1=SEQ1 trigger in;2=SYNCEXTDEVICE[5] out;3=EXTCLK in		123	152
+GP0CON	9:8	PIN4CFG	0x0	R/W	0=GPIO;1=SEQ0 trigger in;2=SYNCEXTDEVICE[4] out;3=INT1 out		124	152
+GP0CON	7:6	PIN3CFG	0x0	R/W	0=GPIO;1=SEQ3 trigger in;2=SYNCEXTDEVICE[3] out;3=INT0 out		124	152
+GP0CON	5:4	PIN2CFG	0x0	R/W	0=POR out;1=SEQ2 trigger in;2=SYNCEXTDEVICE[2] out;3=EXTCLK in		124	152
+GP0CON	3:2	PIN1CFG	0x0	R/W	0=GPIO;1=SEQ1 trigger in;2=SYNCEXTDEVICE[1] out;3=sleep out	Sleep output can signal deep sleep before host FIFO service.	124	152
+GP0CON	1:0	PIN0CFG	0x0	R/W	0=INT0 out;1=SEQ0 trigger in;2=SYNCEXTDEVICE[0] out;3=GPIO		124	152
+GP0OEN	15:8	Reserved	0x0	R			124	153
+GP0OEN	7:0	OEN	0x0	R/W		1 bit per GPIO: 1 enables output drive.	124	153
+GP0PE	15:8	Reserved	0x0	R			124	154
+GP0PE	7:0	PE	0x0	R/W		1 bit per GPIO: 1 enables pin pull.	124	154
+GP0IEN	15:8	RESERVED	0x0	R			125	155
+GP0IEN	7:0	IEN	0x0	R/W		Input path enable. Each bit is set to enable the input path and cleared to disable the input path for the GPIOx pin	125	155
+GP0IN	15:8	Reserved	0x0	R			125	156
+GP0IN	7:0	IN	0x0	R		GPIO input bitmap; disabled buffers read 0.	125	156
+GP0OUT	15:8	Reserved	0x0	R			125	157
+GP0OUT	7:0	OUT	0x0	R/W		GPIO output bitmap.	125	157
+GP0SET	15:8	Reserved	0x0	R			125	158
+GP0SET	7:0	Set	0x0	W		Set the output high. Set by user code to drive the GPIOx high. Clearing has no effect	125	158
+GP0CLR	15:8	Reserved	0x0	R			125	159
+GP0CLR	7:0	CLR	0x0	W		Write 1 at each output bit to clear.	125	159
+GP0TGL	15:8	Reserved	0x0	R			126	160
+GP0TGL	7:0	TGL	0x0	W		Write 1 at each output bit to invert.	126	160
+SWRSTCON	15:1	Reserved	0x0	R			127	160
+SWRSTCON	0	SWRSTL	0x1	R/W		Protected reset; write 0x12EA to RSTCONKEY, then full 16-bit value 0xA158 here.	127	160
+RSTSTA	15:4	Reserved	0x0	R			128	161
+RSTSTA	3	MMRSWRST	0x0	R/W1C		MMR software reset. is set to 1 when writing to the SWRSTCON . Clear by writing 1	128	161
+RSTSTA	2	Reserved	0x0	R/W1C			128	161
+RSTSTA	1	EXTRST	0x0	R/W1C		External reset. is set to 1 when an external reset occurs. Clear by writing 1	128	161
+RSTSTA	0	POR	0x0	R/W1C		AFE power-on reset. is set when a POR occurs. Clear by writing 1	128	161
+RSTCONKEY	15:0	Key	0x0	W		Write 0x12EA then SWRSTCON; an intervening register write relocks.	127|135	162|179
+PWRMOD	15	RAMRETEN	0x0	R/W	0=RAM is not retained during hibernate mode;1=RAM is retained during hibernate mode	Retention for RAM	129	166
+PWRMOD	14	ADCRETEN	0x0	R/W	0=ADC power switch turned off during hibernate mode;1=ADC power switch turned on during hibernate mode	keeps the ADC power switch on in hibernate mode	130	166
+PWRMOD	13:4	Reserved	0x0	R			130	166
+PWRMOD	3	SEQSLPEN	0x0	R/W	0=Disable sequencer autosleep function;1=Enable sequencer autosleep function	Autosleep function by sequencer command	130	166
+PWRMOD	2	TMRSLPEN	0x0	R/W	0=Disable sleep and wake-up timer autosleep function;1=Enable sleep and wake-up timer autosleep function	Autosleep function by sleep and wake-up timer	130	166
+PWRMOD	1:0	PWRMOD	0x1	R/W	1=active;2=hibernate;3=reserved	Readback is last requested mode. Hibernate retains LFOSC, optional LP analog bias and optional SRAM.	130	166
+PWRKEY	15:0	PWRKEY	0x0	R/W		Write 0x4859 then 0xF27B then PWRMOD; an intervening register write relocks.	130	167
+LPMODEKEY	31:20	Reserved	0x0	R			130	168
+LPMODEKEY	19:0	Key	0x0	R/W	0xC59D6=unlock;0x00000=lock (any other key also locks)	Key for sequencer access to LPMODECON and LPMODECLKSEL.	130	168
+LPMODECLKSEL	31:1	Reserved	0x0	R			131	169
+LPMODECLKSEL	0	LFSYSCLKEN	0x0	R/W		1 switches sequencer-controlled system clock to LFOSC; 0 restores HFOSC.	131	169
+LPMODECON	31:9	Reserved	0x0	R			131	170
+LPMODECON	8	ALDOEN	0x1	R/W		Set high to power-down the analog LDO	131	170
+LPMODECON	7	V1P1HSADCEN	0x0	R/W		Set high to enable the 1.11 V high speed common-mode buffer	131	170
+LPMODECON	6	V1P8HSADCEN	0x0	R/W		Set high to enable the high speed 1.82 V reference buffer	131	170
+LPMODECON	5:4	RESERVED	0x0	R/W			131	170
+LPMODECON	3	REPEATADCCNVEN_P	0x0	R/W		Set high to enable the repetition of ADC conversions	131	170
+LPMODECON	2	ADCCONVEN	0x0	R/W		Set high to enable ADC conversions	131	170
+LPMODECON	1	HSREFDIS	0x1	R/W		Set high to power-down the high speed reference	131	170
+LPMODECON	0	HFOSCPD	0x0	R/W		Set high to power-down the high speed power oscillator	131	170
+CLKCON0	15:10	Reserved	0x1	R/W		Reserved. Do not write to these	133	172
+CLKCON0	9:6	ADCCLKDIV	0x1	R/W		Divide ADC root clock by 1 or 2.	133	172
+CLKCON0	5:0	SYSCLKDIV	0x1	R/W		Divide system root by 1..32 (0 means 1, >32 saturates); keep system ≤16 MHz.	133	172
+CLKSEL	15:4	Reserved	0x0	R			133	173
+CLKSEL	3:2	ADCCLKSEL	0x0	R/W	0=Internal high frequency oscillator clock;1=External high frequency crystal clock;2=Internal low frequency oscillator clock (not recommended);3=External clock		133	173
+CLKSEL	1:0	SYSCLKSEL	0x0	R/W	0=Internal high frequency oscillator clock;1=External high frequency crystal clock;2=Internal low frequency oscillator clock (not recommended);3=External clock		133	173
+CLKEN0	15:3	Reserved	0x0	R			133	174
+CLKEN0	2	TIACHSDIS	0x1	R/W	0=Turn on TIA chop clock;1=Turn off TIA chop clock	TIA chop clock disable	133	174
+CLKEN0	1	SLPWUTDIS	0x0	R/W	0=Turn on sleep wake-up timer clock;1=Turn off sleep wake-up timer clock	Sleep and wake-up timer clock disable	133	174
+CLKEN0	0	Reserved	0x0	R/W			133	174
+CLKEN1	15:10	Reserved	0x0	R			134	175
+CLKEN1	9	Reserved	0x0	R/W		Reserved. Never write to this . Leave cleared to 0	134	175
+CLKEN1	8	Reserved	0x1	R/W		Reserved. Never write to this	134	175
+CLKEN1	7:6	Reserved	0x1	R/W		Reserved. Always leave at 0. Never write to these	134	175
+CLKEN1	5	ACLKDIS	0x0	R/W	1=Turn off ACLK clock;0=Turn on ACLK clock	ACLK clock enable. controls the main AFE control clock, including the analog interface and digital signal processing	134	175
+CLKEN1	4	Reserved	0x0	R/W		Reserved. Always leave at 0. Never write to this	134	175
+CLKEN1	3	Reserved	0x0	R/W		Write 1 to at initialization	134	175
+CLKEN1	2	Reserved	0x0	R/W		Reserved. Always leave at 0. Never write to this	134	175
+CLKEN1	1	Reserved	0x0	R/W		Reserved. Always leave at 0. Never write to this	134	175
+CLKEN1	0	Reserved	0x0	R/W		Write 1 to at initialization	134	175
+OSCKEY	15:0	OSCKEY	0x0	R/W		Write 0xCB14 then OSCCON; an intervening register write relocks.	134	176
+OSCCON	15:11	Reserved	0x0	R			134	177
+OSCCON	10	HFXTALOK	0x0	R	0=disabled or starting;1=initial startup stable	Startup-ready flag only.	134	177
+OSCCON	9	HFOSCOK	0x0	R	0=disabled or starting;1=initial startup stable	Startup-ready flag only.	134	177
+OSCCON	8	LFOSCOK	0x0	R	0=disabled or starting;1=initial startup stable	Startup-ready flag only.	135	177
+OSCCON	7:3	Reserved	0x0	R			135	177
+OSCCON	2	HFXTALEN	0x0	R/W	0=The high frequency crystal oscillator is disabled and placed in a low power state;1=The high frequency crystal oscillator is enabled	High frequency crystal oscillator enable. enable and disable the oscillator. The oscillator must be stable before use. must be set before the SYSRESETREQ system reset can be initiated	135	177
+OSCCON	1	HFOSCEN	0x1	R/W	0=The high frequency oscillator is disabled and placed in a low power state;1=The high frequency oscillator is enabled	High frequency internal oscillator enable. enable and disable the oscillator. The oscillator must be stable before use. must be set before the SYSRESETREQ system reset can be initiated	135	177
+OSCCON	0	LFOSCEN	0x1	R/W	0=The low frequency oscillator is disabled and placed in a low power state;1=The low frequency oscillator is enabled	Low frequency internal oscillator enable. enable and disable the oscillator. The oscillator must be stable before use	135	177
+HSOSCCON	31:3	Reserved	0x3	R			135	178
+HSOSCCON	2	CLK32MHZEN	0x1	R/W	0=Select 32 MHz output;1=Select 16 MHz output	Set SYSCLKDIV≥2 before selecting 32 MHz.	135	178
+HSOSCCON	1:0	Reserved	0x0	R			135	178
+LOSCTST	15:4	Reserved	0x8	R/W			136	180
+LOSCTST	3:0	TRIM	0x8	R/W		Trim capacitors to adjust frequency. The output frequency can be trimmed by adjusting the charging capacitors	136	180
